@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+outputs/epanet/tmp_*
+data/air/ca_pm25_epa_aqs.csv
+data/air/ca_ozone_epa_aqs.csv
+data/water/ca_safer_2026_raw.csv

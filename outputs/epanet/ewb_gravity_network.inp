@@ -1,0 +1,180 @@
+[TITLE]
+
+[JUNCTIONS]
+;ID                      Elevation       Demand Pattern                 
+ J_PRV_IN                269.02887139               0                            ;
+ J_PRV_OUT               267.38845144               0                            ;
+ T01_NORTH               242.78215223   0.87176777278 rural_diurnal              ;
+ T02_SCHOOL              223.09711286     1.347277467 rural_diurnal              ;
+ T03_PLAZA               203.41207349    1.5057806984 rural_diurnal              ;
+ T04_CLINIC               196.8503937    1.1887742356 rural_diurnal              ;
+ T05_WEST1               213.25459318   0.79251615707 rural_diurnal              ;
+ T06_WEST2               187.00787402   0.87176777278 rural_diurnal              ;
+ T07_MID1                183.72703412   0.95101938849 rural_diurnal              ;
+ T08_EAST1               177.16535433   0.87176777278 rural_diurnal              ;
+ T09_EAST2               173.88451444   0.79251615707 rural_diurnal              ;
+ T10_SOUTH1              160.76115486   0.95101938849 rural_diurnal              ;
+ T11_SOUTH2              154.19947507   0.87176777278 rural_diurnal              ;
+ T12_DEADEND             147.63779528   0.71326454137 rural_diurnal              ;
+
+[RESERVOIRS]
+;ID                                   Head                  Pattern
+ SPRING_BOX              367.45406824                            ;
+
+[TANKS]
+;ID                              Elevation           Init Level            Min Level            Max Level             Diameter           Min Volume Volume Curve         Overflow            
+ CHLOR_TANK               328.0839895    6.8897637795     1.312335958     9.186351706    15.091863517               0                                             ;
+
+[PIPES]
+;ID                   Node1                Node2                              Length             Diameter            Roughness           Minor Loss               Status
+ P01_INTAKE           SPRING_BOX           CHLOR_TANK              794.29133858    2.4803149606             140              18                 Open   ;
+ P02_TRANS            CHLOR_TANK           J_PRV_IN                644.35695538    2.9527559055             140             0.5                 Open   ;
+ P03_MAIN_N           J_PRV_OUT            T01_NORTH               421.25984252    2.9527559055             140             0.5                 Open   ;
+ P04_WEST_F           J_PRV_OUT            T05_WEST1               546.58792651     1.968503937             140             0.5                 Open   ;
+ P05_N_SCH            T01_NORTH            T02_SCHOOL              426.83727034    2.4803149606             140             0.5                 Open   ;
+ P06_N_PLZ            T01_NORTH            T03_PLAZA               468.50393701    2.4803149606             140             0.5                 Open   ;
+ P07_SCH_CLN          T02_SCHOOL           T04_CLINIC              394.35695538     1.968503937             140             0.5                 Open   ;
+ P08_PLZ_CLN          T03_PLAZA            T04_CLINIC              489.82939633     1.968503937             140             0.5                 Open   ;
+ P09_W1_PLZ           T05_WEST1            T03_PLAZA               560.69553806     1.968503937             140             0.5                 Open   ;
+ P10_W1_W2            T05_WEST1            T06_WEST2               437.00787402     1.968503937             140             0.5                 Open   ;
+ P11_PLZ_MID          T03_PLAZA            T07_MID1                401.90288714    2.4803149606             140             0.5                 Open   ;
+ P12_W2_MID           T06_WEST2            T07_MID1                614.82939633    1.5748031496             140             0.5                 Open   ;
+ P13_CLN_E1           T04_CLINIC           T08_EAST1               367.45406824     1.968503937             140             0.5                 Open   ;
+ P14_MID_E1           T07_MID1             T08_EAST1                578.0839895     1.968503937             140             0.5                 Open   ;
+ P15_E1_E2            T08_EAST1            T09_EAST2               491.79790026    1.5748031496             140             0.5                 Open   ;
+ P16_MID_S1           T07_MID1             T10_SOUTH1              376.31233596     1.968503937             140             0.5                 Open   ;
+ P17_W2_S1            T06_WEST2            T10_SOUTH1              591.86351706    1.5748031496             140             0.5                 Open   ;
+ P18_S1_S2            T10_SOUTH1           T11_SOUTH2              576.11548556     1.968503937             140             0.5                 Open   ;
+ P19_E1_S2            T08_EAST1            T11_SOUTH2              393.04461942    1.5748031496             140             0.5                 Open   ;
+ P20_DEADEND          T11_SOUTH2           T12_DEADEND             748.03149606    1.2598425197             140             0.5                 Open   ;
+
+[PUMPS]
+;ID                   Node1                Node2                Properties          
+
+[VALVES]
+;ID                   Node1                Node2                            Diameter Type              Setting           Minor Loss
+ V_PRV_MAIN           J_PRV_IN             J_PRV_OUT               2.9527559055 PRV     21.323818898             0.2   ;
+
+[TAGS]
+;type      name       tag       
+
+[DEMANDS]
+;ID        Demand     Pattern   
+
+[STATUS]
+;ID        Setting   
+
+[PATTERNS]
+;ID        Multipliers
+
+rural_diurnal 0.244900 0.195900 0.195900 0.244900 0.440800 0.930600
+rural_diurnal 1.616300 2.008200 1.763300 1.322400 1.077600 1.028600
+rural_diurnal 1.224500 1.126500 0.881600 0.832700 1.077600 1.567300
+rural_diurnal 1.910200 1.665300 1.175500 0.734700 0.440800 0.293900
+
+[CURVES]
+;ID         X-Value      Y-Value     
+
+[CONTROLS]
+
+[RULES]
+
+[ENERGY]
+GLOBAL PRICE           0.0000
+
+[EMITTERS]
+;ID        Flow coefficient
+
+[QUALITY]
+SPRING_BOX 1.1       
+CHLOR_TANK 1.1       
+J_PRV_IN   0.55      
+J_PRV_OUT  0.55      
+T01_NORTH  0.55      
+T02_SCHOOL 0.55      
+T03_PLAZA  0.55      
+T04_CLINIC 0.55      
+T05_WEST1  0.55      
+T06_WEST2  0.55      
+T07_MID1   0.55      
+T08_EAST1  0.55      
+T09_EAST2  0.55      
+T10_SOUTH1 0.55      
+T11_SOUTH2 0.55      
+T12_DEADEND 0.55      
+
+[SOURCES]
+;Node      Type       Quality    Pattern   
+SPRING_BOX CONCEN     1.1                  
+
+[REACTIONS]
+;Type           Pipe/Tank               Coefficient
+
+ ORDER BULK 1
+ ORDER TANK 1
+ ORDER WALL 1
+ GLOBAL BULK -0.5500   
+ GLOBAL WALL -0.1640   
+
+[MIXING]
+;Tank ID             Model Fraction
+
+[TIMES]
+DURATION             72:00:00
+HYDRAULIC TIMESTEP   01:00:00
+QUALITY TIMESTEP     00:05:00
+PATTERN TIMESTEP     01:00:00
+PATTERN START        00:00:00
+REPORT TIMESTEP      01:00:00
+REPORT START         00:00:00
+START CLOCKTIME      00:00:00 AM
+RULE TIMESTEP        00:06:00
+STATISTIC            NONE      
+
+[REPORT]
+
+[OPTIONS]
+UNITS                GPM                 
+HEADLOSS             H-W                 
+SPECIFIC GRAVITY     1
+VISCOSITY            1
+TRIALS               200
+ACCURACY             0.001
+CHECKFREQ            2
+MAXCHECK             10
+UNBALANCED           STOP                
+PATTERN              1                   
+DEMAND MULTIPLIER    1
+EMITTER EXPONENT     0.5
+QUALITY              Chlorine mg/L
+DIFFUSIVITY          1
+TOLERANCE            0.01
+
+[COORDINATES]
+;Node      X-Coord    Y-Coord   
+SPRING_BOX     824000.000000000    8498720.000000000
+CHLOR_TANK     824180.000000000    8498580.000000000
+J_PRV_IN       824320.000000000    8498460.000000000
+J_PRV_OUT      824340.000000000    8498445.000000000
+T01_NORTH      824460.000000000    8498430.000000000
+T02_SCHOOL     824580.000000000    8498405.000000000
+T03_PLAZA      824520.000000000    8498310.000000000
+T04_CLINIC     824660.000000000    8498325.000000000
+T05_WEST1      824360.000000000    8498290.000000000
+T06_WEST2      824310.000000000    8498175.000000000
+T07_MID1       824485.000000000    8498200.000000000
+T08_EAST1      824650.000000000    8498220.000000000
+T09_EAST2      824790.000000000    8498240.000000000
+T10_SOUTH1     824460.000000000    8498095.000000000
+T11_SOUTH2     824625.000000000    8498110.000000000
+T12_DEADEND     824840.000000000    8498115.000000000
+
+[VERTICES]
+;Link      X-Coord    Y-Coord   
+
+[LABELS]
+
+[BACKDROP]
+UNITS    NONE
+
+[END]
